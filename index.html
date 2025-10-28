@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  max-width: 420px;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.container:hover {
+  transform: scale(1.01);
+}
+
+h1 {
+  text-align: center;
+  color: #006064;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #b2ebf2;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00acc1;
+  box-shadow: 0 0 5px #00acc1;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background-color: #00bcd4;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #0097a7;
+  transform: scale(1.02);
+}
+
+.notice {
+  text-align: center;
+  margin-top: 20px;
+  color: #616161;
+  font-size: 0.9rem;
+}
+
+.divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 20px 0;
+  border-radius: 2px;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 20px;
+  }
+
+  input,
+  button {
+    font-size: 0.95rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+    </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🩺 Pendaftaran Puskesmas</h1>
+    <button onclick="cekKursiKosong()">🔍 Periksa Kursi Kosong</button>
+
+    <div class="divider"></div>
+
+    <input type="text" id="namaPasien" placeholder="🧍 Masukkan nama pasien" />
+    <input type="number" id="nomorKursi" placeholder="💺 Pilih kursi (1-5)" min="1" max="5" />
+    <button onclick="pilihKursi()">📝 Daftar</button>
+
+    <div class="divider"></div>
+
+    <input type="text" id="panggil" placeholder="📣 Masukkan nama untuk dipanggil" />
+    <button onclick="panggilPasien()">📢 Panggil</button>
+
+    <div class="divider"></div>
+
+    <div class="notice">📢 Lihat hasilnya di <strong>console</strong> browser Anda!</div>
+  </div>
+
+    <script src="keyza.js"></script>
+</body>
+</html>
